@@ -29,7 +29,7 @@ const D = require(join(root, "assets/js/data.js"));
 console.log("Data counts & integrity");
 check("devices >= 8", D.DEVICES.length >= 8, String(D.DEVICES.length));
 check("services >= 30", D.SERVICES.length >= 30, String(D.SERVICES.length));
-check("guides >= 12", D.GUIDES.length >= 12, String(D.GUIDES.length));
+check("guides >= 32", D.GUIDES.length >= 32, String(D.GUIDES.length));
 check("diagnoses >= 20", D.DIAGNOSES.length >= 20, String(D.DIAGNOSES.length));
 const deviceIds = new Set(D.DEVICES.map((d) => d.id));
 const serviceIds = new Set(D.SERVICES.map((s) => s.id));
@@ -39,6 +39,20 @@ check("every device has >=2 services",
   D.DEVICES.every((d) => D.SERVICES.filter((s) => s.device === d.id).length >= 2));
 check("every device has >=2 diagnoses",
   D.DEVICES.every((d) => D.DIAGNOSES.filter((x) => x.device === d.id).length >= 2));
+check("every device has >=2 guides",
+  D.DEVICES.every((d) => D.GUIDES.filter((g) => g.device === d.id).length >= 2),
+  D.DEVICES.map((d) => d.id + "=" + D.GUIDES.filter((g) => g.device === d.id).length).join(","));
+const guideIds = new Set(D.GUIDES.map((g) => g.id));
+check("new guide topics present (keyboard/bsod/psu/bootloop/tablet/console)",
+  ["g-laptop-keyboard", "g-laptop-layar", "g-pc-bsod", "g-pc-psu", "g-pc-cleaning",
+   "g-android-bootloop", "g-android-audio-kamera", "g-android-panas",
+   "g-iphone-port-speaker", "g-iphone-storage-update",
+   "g-macbook-kipas", "g-macbook-reinstall",
+   "g-tablet-layar", "g-tablet-baterai",
+   "g-printer-wifi", "g-printer-head-roller",
+   "g-konsol-overheat", "g-konsol-drift"].every((id) => guideIds.has(id)));
+check("guide safety: PSU capacitor + PS5 liquid metal warnings",
+  /kapasitor/i.test(dataSrc) && /liquid metal/i.test(dataSrc));
 check("services valid device/category/price/duration",
   D.SERVICES.every((s) => deviceIds.has(s.device) && D.CATEGORIES.includes(s.category) &&
     s.priceMin > 0 && s.priceMax > s.priceMin && s.duration && s.name && s.desc));

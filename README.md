@@ -14,9 +14,10 @@ tablet/iPad, printer, dan konsol game**. Bahasa UI: Bahasa Indonesia.
 - **Cek kerusakan (damage checker)** — pilih perangkat + gejala, dapat
   kemungkinan penyebab, urgensi, estimasi contoh, cek aman mandiri, tanda
   bahaya, dan tombol booking yang terisi otomatis.
-- **Panduan service DIY** — alat, part, peringatan keselamatan, langkah
-  checklist (progres tersimpan lokal), pengujian setelah perbaikan, dan
-  kondisi berhenti/serahkan ke teknisi.
+- **32 panduan service DIY** — mencakup kedelapan kategori perangkat
+  (termasuk tablet/iPad dan konsol game): alat, part, peringatan
+  keselamatan, langkah checklist (progres tersimpan lokal), pengujian
+  setelah perbaikan, dan kondisi berhenti/serahkan ke teknisi.
 - **Booking lokal** — validasi form, kode tiket otomatis, timeline status,
   dan tombol **salin pesan booking untuk WhatsApp** (tanpa nomor palsu).
 - **Lacak tiket** — menemukan tiket yang dibuat di browser ini, plus tiket
